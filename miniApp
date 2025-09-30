@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Proyecto Ayuda Discapacidad</title>
+    <style>
+        /* Variables para emular SASS y LESS */
+        :root {
+            --primary-color: #0066cc;
+            --background-color: #f4f4f4;
+            --text-color: #333;
+            --font-size: 16px;
+        }
+
+        /* Estilos generales */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            font-size: var(--font-size);
+        }
+
+        header {
+            background-color: var(--primary-color);
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        nav ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .high-contrast {
+            background-color: black;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .adjustable-font {
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Proyecto de Ayuda para Personas Discapacitadas</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#services">Servicios</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="content">
+        <h2>Bienvenidos</h2>
+        <p>Este proyecto tiene como objetivo ayudar a personas con discapacidades a acceder a servicios importantes a través de una plataforma web accesible.</p>
+        <div>
+            <label for="contrastToggle">Activar modo alto contraste</label>
+            <input type="checkbox" id="contrastToggle">
+        </div>
+        <div>
+            <label for="fontSize">Ajustar tamaño de fuente</label>
+            <input type="range" id="fontSize" min="12" max="32" value="16">
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Proyecto Ayuda Discapacidad</p>
+    </footer>
+
+    <script>
+        // Cambiar el tamaño de la fuente
+        document.getElementById('fontSize').addEventListener('input', function (e) {
+            document.body.style.fontSize = e.target.value + 'px';
+        });
+
+        // Cambiar el contraste
+        document.getElementById('contrastToggle').addEventListener('change', function (e) {
+            if (e.target.checked) {
+                document.body.classList.add('high-contrast');
+            } else {
+                document.body.classList.remove('high-contrast');
+            }
+        });
+    </script>
+
+</body>
+</html>
